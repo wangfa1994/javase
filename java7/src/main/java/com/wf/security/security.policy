@@ -1,0 +1,36 @@
+// 授予所有代码基本权限
+grant {
+    // 必要的运行时权限
+    permission java.lang.RuntimePermission "createClassLoader";
+    permission java.lang.RuntimePermission "getClassLoader";
+    permission java.lang.RuntimePermission "setContextClassLoader";
+    permission java.lang.RuntimePermission "enableContextClassLoaderOverride";
+
+    // 属性读取权限
+    permission java.util.PropertyPermission "user.home", "read";
+    permission java.util.PropertyPermission "java.version", "read";
+    permission java.util.PropertyPermission "os.name", "read";
+
+    // 文件系统权限（限制在临时目录）
+    permission java.io.FilePermission "/tmp/-", "read,write,delete";
+    permission java.io.FilePermission "${user.home}/.myapp/-", "read,write,delete";
+
+    // 网络权限（限制到特定域名）
+    permission java.net.SocketPermission "*.example.com:80-443", "connect";
+    permission java.net.URLPermission "https://api.example.com/-", "GET,POST";
+
+    // 反射权限
+    permission java.lang.RuntimePermission "accessDeclaredMembers";
+    permission java.lang.RuntimePermission "reflectionFactoryAccess";
+};
+
+// 授予来自特定 JAR 文件的代码额外权限
+grant codeBase "file:${java.home}/lib/-" {
+    permission java.security.AllPermission;
+};
+
+// 授予应用代码特定权限
+grant codeBase "file:./build/libs/myapp.jar" {
+    permission java.io.FilePermission "/var/log/myapp.log", "read,write";
+    permission java.net.SocketPermission "database.internal.com:3306", "connect";
+};

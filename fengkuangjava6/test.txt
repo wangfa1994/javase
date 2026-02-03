@@ -1,0 +1,2 @@
+普通字符串
+com.wf.a15输入输出.a03.PrintStreamTest@b4c966a
